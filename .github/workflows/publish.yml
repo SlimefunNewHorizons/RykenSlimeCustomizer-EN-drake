@@ -9,7 +9,14 @@ on:
 permissions:
   contents: read
 jobs:
+  # main is the legacy 1.21 line: the build mirror rejects its jar, so nothing is published from it.
+  legacy-main:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::notice::main is the legacy 1.21 line and is not published. Run this workflow on port-26x."
   publish:
+    if: github.ref != 'refs/heads/main'
     uses: SlimefunNewHorizons/.github/.github/workflows/publish-blob.yml@main
     with:
       project: RykenSlimeCustomizer-Drake
